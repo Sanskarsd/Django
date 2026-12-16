@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Feedback</title>
+</head>
+<body>
+
+    <h1>Feedback for {{ course.name }}</h1>
+
+    <p>Course Code: {{ course.code }}</p>
+    <p>Instructor: {{ course.instructor }}</p>
+
+    <hr>
+
+    <h2>Student Feedback</h2>
+
+    {% for f in feedback %}
+
+        <h3>{{ f.studid.name }}</h3>
+
+        <p>Roll Number: {{ f.studid.roll }}</p>
+        <p>Rating: {{ f.rating }}/5</p>
+        <p>Comments: {{ f.comments }}</p>
+        <p>Submitted At: {{ f.submitted_at }}</p>
+
+        <hr>
+
+    {% empty %}
+
+        <p>No feedback submitted for this course yet.</p>
+
+    {% endfor %}
+
+    <a href="{% url 'feedback:all-feedback' %}">Back to Courses</a>
+
+    <br><br>
+
+    <a href="{% url 'feedback:index' %}">Back to Home</a>
+
+</body>
+</html>

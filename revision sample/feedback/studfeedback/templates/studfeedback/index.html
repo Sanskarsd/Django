@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Feedback Management</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 50px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .container {
+            background: white;
+            width: 400px;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        a {
+            display: block;
+            text-decoration: none;
+            background-color: #2563eb;
+            color: white;
+            padding: 14px;
+            margin: 20px 0;
+            border-radius: 6px;
+        }
+
+        a:hover {
+            background-color: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Student Feedback Management System</h1>
+
+    <div class="container">
+
+        <h2>Welcome!</h2>
+        <p>Select an option below.</p>
+
+        <a href="{% url 'feedback:get-feedback' %}">Submit Feedback</a>
+
+<a href="{% url 'feedback:all-feedback' %}">Show All Feedback</a>
+
+    </div>
+
+</body>
+</html>
