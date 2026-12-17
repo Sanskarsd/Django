@@ -13,5 +13,5 @@ class CustomerUser(AbstractUser):
     user_profile_image = models.ImageField(upload_to="profile", blank=True)
 
     USERNAME_FIELD = "phone_number"
-    REQUIRED_FIELDS = []
+    REQUIRED_FIELDS = ["email"]
     objects = UserManager()
