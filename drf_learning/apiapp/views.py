@@ -15,7 +15,7 @@ def home(request):
         print(request.data.get("name"))
 
         return Response(
-            {"status": 200, "message": "POST request received", "method": "P    OST"}
+            {"status": 200, "message": "POST request received", "method": "POST"}
         )
     elif request.method == "GET":
         return Response({"status": 200, "message": "Its working!!", "method": "Get"})
@@ -58,27 +58,34 @@ def post_profile(request):
 def put_profile(request, uname):
 
     try:
-
         profile = Profile.objects.get(username=uname)
 
         serializer = UserSerializer(profile, data=request.data)
 
         if serializer.is_valid():
             serializer.save()
+
             return Response(
-                {"message": "Updated sucessfully", "data": serializer.data}, status=200
+                {
+                    "message": "Updated successfully",
+                    "data": serializer.data
+                },
+                status=200
             )
 
         return Response(
             {
                 "message": "Invalid data",
-                "errors": serializer.error_messages,
-            }
+                "errors": serializer.errors
+            },
+            status=400
         )
 
     except Profile.DoesNotExist:
-        return Response({"message": "User not found", "Username": uname})
-
+        return Response(
+            {"message": "User not found", "Username": uname},
+            status=404
+        )
 
 @api_view(["PATCH"])
 def patch_profile(request, uname):
