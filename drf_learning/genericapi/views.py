@@ -42,3 +42,6 @@ class studentGenericAPIView(
 
     def delete(self, request, roll):
         return self.destroy(request)
+
+
+    

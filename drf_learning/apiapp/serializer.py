@@ -24,4 +24,3 @@ class UserSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError("Email must be google account")
 
         return value
-    
