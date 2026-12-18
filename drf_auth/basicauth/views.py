@@ -50,3 +50,4 @@ class RegisterViewSet(ModelViewSet):
             {"message": "User registered successfully", "username": user.username},
             status=status.HTTP_201_CREATED,
         )
+

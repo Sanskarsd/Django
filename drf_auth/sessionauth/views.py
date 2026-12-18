@@ -29,6 +29,7 @@ def csrf_token_view(request):
 User = get_user_model()
 
 
+
 @method_decorator(csrf_protect, name="dispatch")
 class LoginView(APIView):
     authentication_classes = [SessionAuthentication]
