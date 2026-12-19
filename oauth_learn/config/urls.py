@@ -20,5 +20,5 @@ from django.urls import path, include
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('o/', include('oauth2_provider.urls')),
-    path('api/students', include('students.urls')),
+    path('api/students/', include('students.urls')),
 ]

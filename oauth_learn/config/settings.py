@@ -134,8 +134,8 @@ MAILERS = {
 }
 
 
-REST_FRAMEWORK={
-    'DEFAULT_AUTHENTICATION_CLASSES':[
-        'oauth2.provider.contrib.rest_framework.Oauth2Authentication',
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'oauth2_provider.contrib.rest_framework.OAuth2Authentication',
     ],
 }
