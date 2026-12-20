@@ -13,3 +13,23 @@ class RequestLoggingMiddleware:
         print("Status Code:", response.status_code)
 
         return response
+
+    def process_view(self, request, view_func, view_args, view_kwargs):
+
+        print("View:", view_func.__name__)
+
+        return None
+
+    def process_exception(self, request, exception):
+
+        print("Exception occurred:", exception)
+
+        return None
+
+    def process_template_response(self, request, response):
+
+        print("Template response detected")
+
+        response.context_data['name'] = 'Django Student'
+
+        return response

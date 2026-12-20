@@ -53,8 +53,8 @@ MIDDLEWARE = [
     'core.middleware.RequestLoggingMiddleware',
 
 
-    'core.middlewareA.MyMiddlelaterA',
-    'core.middlewareB.MyMiddlelaterB',
+    # 'core.middlewareA.MyMiddlelaterA',
+    # 'core.middlewareB.MyMiddlelaterB',
 ]
 
 ROOT_URLCONF = 'config.urls'
