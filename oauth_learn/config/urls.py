@@ -21,4 +21,5 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('o/', include('oauth2_provider.urls')),
     path('api/students/', include('students.urls')),
+    path('accounts/', include('django.contrib.auth.urls')),
 ]
